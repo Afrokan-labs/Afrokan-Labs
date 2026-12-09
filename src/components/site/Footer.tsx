@@ -1,104 +1,90 @@
+import { getProjects, getSite } from "@/lib/content";
 import { getLinks, NAV } from "@/lib/links";
-import { LogoMark, SocialIcon } from "./LogoMark";
-import { PhoneLinks } from "./PhoneLinks";
+import { RIGHT } from "./home/parts";
+import { LogoMark, SocialIcon, WaIcon } from "./LogoMark";
+import { ParticleWordmark } from "./ParticleWordmark";
 
-/** reference footer (every page): GET IN TOUCH, three columns, © line, Accra clock, back to top. */
+const STUDIO = ["/work", "/services", "/about", "/contact", "/insights"];
+const CONNECT = ["instagram", "linkedin", "x"];
+
+/**
+ * Update 8 §14: the footer sits under the page and is uncovered as the last
+ * panel scrolls away (site.css .ftr; SiteScripts fits a tall one).
+ */
 export function Footer() {
   const links = getLinks();
+  const { closing, ui } = getSite();
+  const hasWork = getProjects().length > 0;
+  const studio = STUDIO.filter((href) => hasWork || href !== "/work").flatMap((href) =>
+    NAV.all.filter((l) => l.href === href),
+  );
+  const social = CONNECT.flatMap((key) => links.social.filter((p) => p.key === key));
   return (
-    <footer className="x x-footwrap">
-      <div className="x-wrap f-wrap">
-        <div className="f-circle" aria-hidden="true" />
-        <p className="f-ask">Got a problem worth solving? Let&apos;s build it together.</p>
-        <a className="f-big" href="/contact" aria-label="Get in touch">
-          <svg viewBox="0 0 1000 150" aria-hidden="true">
-            <text x="0" y="132" textLength="555" lengthAdjust="spacingAndGlyphs">
-              GET IN T
-            </text>
-            <ellipse className="f-o" cx="614" cy="80" rx="50" ry="57" />
-            <text x="672" y="132" textLength="328" lengthAdjust="spacingAndGlyphs">
-              UCH
-            </text>
-          </svg>
-        </a>
-        <div className="f-cols">
-          <div className="f-col f-nav">
-            <h2>Navigation</h2>
-            <ul>
-              {NAV.all.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="f-col">
-            <h2>Socials</h2>
-            <ul>
-              {links.social.map((p) => (
-                <li key={p.key}>
-                  <a
-                    className="f-social"
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${p.label} ${links.opensNewTab}`}
-                  >
-                    <SocialIcon className="social-icon" path={p.path} />
-                    {p.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="f-col">
-            <h2>Contact</h2>
-            <ul>
-              <li>
-                <a href={links.mailto}>{links.email}</a>
-              </li>
-              {links.phone && (
-                <li>
-                  <PhoneLinks phone={links.phone} whatsapp={links.whatsapp} />
-                </li>
-              )}
-              <li>{links.location}</li>
-              <li>
-                <a href="/privacy">Privacy</a>
-              </li>
-              <li>
-                <a href="/terms">Terms</a>
-              </li>
-            </ul>
-          </div>
+    <footer className="ftr">
+      <div className="ftr-cols">
+        <div className="ftr-brand">
+          <LogoMark />
+          <p>{closing.line}</p>
+          <p>{closing.place}</p>
         </div>
-        <div className="f-bottom">
-          <div className="f-brandrow">
-            <LogoMark className="f-logo" />
-            <p className="f-brand">
-              © 2026
-              <br />
-              Afrokan Labs
-            </p>
-          </div>
-          <div className="f-time">
-            <h2>Local time</h2>
-            <span id="ftime">Accra, GMT+0</span>
-          </div>
-          <a className="f-top" href="#top" aria-label="Back to top">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 19V5M6 11l6-6 6 6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        <div className="ftr-col">
+          <h2>{closing.studio}</h2>
+          <ul>
+            {studio.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="ftr-col">
+          <h2>{closing.connect}</h2>
+          <ul>
+            {social.map((p) => (
+              <li key={p.key}>
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${p.label} ${links.opensNewTab}`}
+                >
+                  <SocialIcon path={p.path} />
+                  {p.name} <i aria-hidden="true">↗</i>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={links.whatsapp}>
+                <WaIcon />
+                WhatsApp <i aria-hidden="true">↗</i>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div className="ftr-col ftr-contact">
+          <h2>{closing.contact}</h2>
+          <a href={links.mailto}>{links.email}</a>
+          {links.phone && (
+            <a href={links.phone.tel} aria-label={links.phone.callLabel}>
+              {links.phone.display}
+            </a>
+          )}
+          <a className="ftr-book" href={NAV.contact.href}>
+            <span>{ui.nav.book}</span>
+            <i>{RIGHT}</i>
           </a>
         </div>
       </div>
+      <div className="ftr-end">
+        <span>
+          <a href="/privacy">{closing.privacy}</a>
+          <a href="/terms">{closing.terms}</a>
+        </span>
+        <a className="ftr-top" href="#main">
+          {closing.top} ↑
+        </a>
+      </div>
+      <ParticleWordmark word={closing.wordmark} />
     </footer>
   );
 }

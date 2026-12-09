@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import type { Home } from "@/content/schema";
-import { CONTACT_PREFILL_KEY } from "@/lib/contact-fields";
 
 const A =
   '<svg viewBox="105 115 1100 990"><path d="M685 500 L513 212 Q372 598 200 1010 Q482 842 750 645 L993 1003 L1160 922" fill="none" stroke="currentColor" stroke-width="150" stroke-linejoin="round"/></svg>';
@@ -64,7 +63,7 @@ function tiles(founder: string, t: Tiles): [string, string, Stack][] {
     ],
     [
       "o-t-lime",
-      `<span class="o-word" style="font-size:calc(var(--s)*.24)">${esc(t.ghana)}</span>`,
+      `<span class="o-word" style="font-size:calc(var(--s)*.24)">${esc(t.badge)}</span>`,
       { x: -0.3, y: 0.3, s: 0.18, r: -6 },
     ],
     ["o-t-grey", WA, { x: 0.34, y: -0.34, s: 0.16, r: 6 }],
@@ -73,85 +72,20 @@ function tiles(founder: string, t: Tiles): [string, string, Stack][] {
 
 type Props = {
   tiles: Tiles;
-  invalidEmail: string;
 };
 
-/** "How we work": the active step follows the middle of the viewport (update 5 §2). */
-function trackSteps() {
-  const sec = document.querySelector<HTMLElement>(".hw2");
-  const list = sec?.querySelector<HTMLElement>(".hw2-list");
-  if (!sec || !list) return () => {};
-  const steps = [...sec.querySelectorAll(".hw2-step")];
-  const arts = [...sec.querySelectorAll(".hw2-frame .hw-vis")];
-  const pips = [...sec.querySelectorAll(".hw2-pips i")];
-  const count = sec.querySelector(".hw2-count b");
-  let current = 0;
-  const show = (n: number) => {
-    if (n === current) return;
-    current = n;
-    steps.forEach((s, i) => {
-      s.classList.toggle("is-on", i === n);
-      s.classList.toggle("is-done", i < n);
-    });
-    arts.forEach((a, i) => a.classList.toggle("is-on", i === n));
-    pips.forEach((p, i) => p.classList.toggle("on", i === n));
-    if (count) count.textContent = String(n + 1).padStart(2, "0");
-  };
-  const tick = () => {
-    const mid = innerHeight / 2;
-    let n = 0;
-    steps.forEach((s, i) => {
-      if (s.getBoundingClientRect().top < mid) n = i;
-    });
-    show(n);
-    const r = list.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-    list.style.setProperty("--hw-p", p.toFixed(3));
-  };
-  let raf = 0;
-  const onScroll = () => {
-    raf ||= requestAnimationFrame(() => {
-      raf = 0;
-      tick();
-    });
-  };
-  // Measured only while the section is near the screen: reading its layout from
-  // the top of the page would render it early, defeating content-visibility.
-  const near = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        addEventListener("scroll", onScroll, { passive: true });
-        addEventListener("resize", onScroll);
-        tick();
-      } else {
-        removeEventListener("scroll", onScroll);
-        removeEventListener("resize", onScroll);
-      }
-    },
-    { rootMargin: "50% 0px" },
-  );
-  near.observe(sec);
-  return () => {
-    near.disconnect();
-    cancelAnimationFrame(raf);
-    removeEventListener("scroll", onScroll);
-    removeEventListener("resize", onScroll);
-  };
-}
-
-/** The home page's scripts from reference/index.html: orbit, steps, email box. */
-export function HomeScripts({ tiles: tileCopy, invalidEmail }: Props) {
+/** The home page's orbit animation, from reference/index.html. */
+export function HomeScripts({ tiles: tileCopy }: Props) {
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let stopOrbit = () => {};
-    const stopSteps = trackSteps();
 
     // Orbit: 16 tiles circle the sliders, then stack into a collage, and back.
     const stage = document.getElementById("ostage");
     const ring = document.getElementById("oring");
     if (stage && ring) {
-      const founder = document.querySelector<HTMLImageElement>(".x-arch img")?.currentSrc ?? "";
+      const founder = document.querySelector<HTMLImageElement>(".tm-card img")?.currentSrc ?? "";
       const T = tiles(founder, tileCopy);
       ring.innerHTML = "";
       const els = T.map(([cls, html]) => {
@@ -246,34 +180,10 @@ export function HomeScripts({ tiles: tileCopy, invalidEmail }: Props) {
       schedule();
     }
 
-    // Email box: validate, then carry the address to the /contact form
-    // (CLAUDE.md override 6: the full form, with Turnstile, lives there).
-    const form = document.getElementById("xform");
-    const onSubmit = (e: Event) => {
-      e.preventDefault();
-      const input = document.getElementById("x-email") as HTMLInputElement | null;
-      const msg = document.getElementById("xformmsg");
-      const v = input?.value.trim() ?? "";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-        if (msg) msg.textContent = invalidEmail;
-        input?.focus();
-        return;
-      }
-      try {
-        sessionStorage.setItem(CONTACT_PREFILL_KEY, v);
-      } catch {
-        // Storage blocked: the visitor types it again on /contact.
-      }
-      location.href = "/contact";
-    };
-    form?.addEventListener("submit", onSubmit);
-
     return () => {
       cancelAnimationFrame(raf);
       stopOrbit();
-      stopSteps();
-      form?.removeEventListener("submit", onSubmit);
     };
-  }, [tileCopy, invalidEmail]);
+  }, [tileCopy]);
   return null;
 }

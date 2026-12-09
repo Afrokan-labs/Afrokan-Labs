@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 
 const REVEAL =
-  ".x-ideas-head, .x-shot, .o-text, .o-stage, .sv-top, .sv-row, .x-work-grid, .x-words, .hw2-card, .hw2-stage, .x-crew-head, .x-arch, .x-tband, .x-contact-text, .x-mapwrap, .f-big, .f-cols, .f-bottom, .x-head, .s-row, .sol-moment, .i-item, .i-news, .rd-panel, .x-stop, .x-story, .st-lead, .st-flow, .st-facts, .x-cta, .x-lower > *";
+  ".x-ideas-head, .x-shot, .o-text, .o-stage, .sv-top, .sv-row, .x-work-grid, .x-words, .hw2-card, .hw2-stage, .x-crew-head, .x-arch, .x-tband, .x-contact-text, .x-mapwrap, .x-head, .s-row, .sol-moment, .i-item, .i-news, .rd-panel, .x-stop, .x-story, .st-lead, .st-flow, .st-facts, .x-cta, .x-lower > *";
 
 /**
  * The reference's shared page script, run once per page load: theme toggle,
- * the footer's Accra clock and back-to-top, and the staggered scroll reveals. Internal links are plain <a>, so each page is a
+ * the footer's back-to-top and reveal, and the staggered scroll reveals. Internal links are plain <a>, so each page is a
  * fresh document and this runs on every page.
  */
 export function SiteScripts() {
@@ -33,23 +33,48 @@ export function SiteScripts() {
     setTheme(root.getAttribute("data-site-theme") === "light" ? "light" : "dark", false);
     btns.forEach((b) => (b.onclick = () => setTheme(b.dataset.t ?? "dark", true)));
 
-    // Footer clock (Accra) and back to top.
-    const time = document.getElementById("ftime");
-    if (time) {
-      const fmt = new Intl.DateTimeFormat("en-GB", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-        timeZone: "Africa/Accra",
-      });
-      const tick = () => {
-        time.textContent = fmt.format(new Date()).toUpperCase() + " GMT+0, Accra";
+    // Back to top, and the footer that sits under the page (update 8 §14, §3).
+    const footer = document.querySelector<HTMLElement>(".ftr");
+    const main = document.getElementById("main");
+    if (footer && main) {
+      // A footer taller than the window sticks higher, so it uncovers from the top.
+      // A page shorter than the window has nothing to uncover it with.
+      const fit = () => {
+        footer.style.position = main.offsetHeight < innerHeight ? "relative" : "";
+        footer.style.bottom = Math.min(0, innerHeight - footer.offsetHeight) + "px";
       };
-      tick();
-      const id = setInterval(tick, 30000);
-      cleanups.push(() => clearInterval(id));
+      const sized = new ResizeObserver(fit);
+      sized.observe(footer);
+      sized.observe(main);
+      let raf = 0;
+      const check = () => {
+        raf = 0;
+        const uncovered = scrollY > 0 && main.getBoundingClientRect().bottom < innerHeight * 0.55;
+        root.classList.toggle("nav-off", uncovered);
+      };
+      const onScroll = () => {
+        raf ||= requestAnimationFrame(check);
+      };
+      const onResize = () => {
+        fit();
+        onScroll();
+      };
+      // Tabbing into the covered footer must bring it into view.
+      const onFocus = () => scrollTo(0, root.scrollHeight);
+      addEventListener("scroll", onScroll, { passive: true });
+      addEventListener("resize", onResize);
+      footer.addEventListener("focusin", onFocus);
+      fit();
+      check();
+      cleanups.push(() => {
+        sized.disconnect();
+        cancelAnimationFrame(raf);
+        removeEventListener("scroll", onScroll);
+        removeEventListener("resize", onResize);
+        footer.removeEventListener("focusin", onFocus);
+      });
     }
-    const top = document.querySelector<HTMLAnchorElement>(".f-top");
+    const top = document.querySelector<HTMLAnchorElement>(".ftr-top");
     if (top) {
       top.onclick = (e) => {
         e.preventDefault();

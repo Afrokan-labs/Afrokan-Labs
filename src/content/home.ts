@@ -47,66 +47,6 @@ export const home = {
     team: ["Built by a small team", "of five specialists."],
     tagline: ["Less paperwork.", "More customers."],
   },
-  stats: {
-    label: "Quick facts",
-    items: [
-      // Exactly three: ESE Logistic's assistant, checklist tool and website.
-      { value: "3", label: "Systems delivered" },
-      { value: "24/7", label: "AI assistant replies" },
-      { value: "100", unit: "%", label: "Mobile-first builds" },
-      { value: "4", unit: "-step", label: "Clear delivery process" },
-    ],
-  },
-  welcome: {
-    eyebrow: "Welcome to Afrokan Labs",
-    headline: { lead: "Your next best business", tail: "decision starts here" },
-    intro:
-      "We're a small engineering team in Accra building WhatsApp assistants, web platforms and workflow tools. Look at what we've shipped, and let the work do the talking.",
-    team: {
-      eyebrow: "About the team",
-      heading: ["Engineering first.", "Always."],
-      body: "We start with how your business actually runs, then design and build the tools around it. The people who scope your project are the people who write the code.",
-      buttons: [
-        { label: "More about us", href: "/about" },
-        { label: "See services", href: "/services" },
-      ],
-    },
-    mini: {
-      title: "WhatsApp assistant, checklist tool and website for ESE Logistic",
-      cta: { label: "See details", href: "/work#cases" },
-      image: { src: "work-bg-port.webp", alt: "" },
-    },
-    photo: { src: "team-ceo-franklin.webp", alt: "Franklin Asare Wiafe, CEO of Afrokan Labs" },
-    stats: [
-      {
-        value: "3",
-        unit: "×",
-        label: "Tools delivered for ESE Logistic",
-        note: "↑ One client, three systems",
-      },
-      {
-        value: "24/7",
-        unit: ".",
-        label: "WhatsApp answers, day or night",
-        note: "↑ Answers after hours",
-      },
-    ],
-    stripLabel: "Industries we build for",
-  },
-  ideas: {
-    badge: "AI · SOFTWARE · ACCRA · GHANA · BUILT FOR GHANA ·",
-    eyebrow: "Who we are",
-    heading: ["Turning ideas into", "working software"],
-    body: "We may be a small team, but we scope, build and support every project ourselves. Working hand-in-hand with you, we turn the problems that slow your business down into tools your staff and customers actually use.",
-    banner: ["An AI & software", "studio in Accra"],
-    // TODO_REPLACE_TEAM_PHOTO: not the founders. Swap in a real photo of Franklin,
-    // Kwabena and Samuel, then name them in the alt text (launch:check warns until then).
-    wide: {
-      src: "home-ideas-team.webp",
-      alt: "Three people working together at laptops around a table in a bright office",
-    },
-    tall: { src: "home-ideas-thinker.webp", alt: "" },
-  },
   orbit: {
     eyebrow: "One studio, every piece",
     heading: { lead: "Everything your business runs on, ", mark: "working together" },
@@ -121,161 +61,158 @@ export const home = {
       ai: "AI",
       hello: "Akwaaba.",
       always: "24/7",
-      ghana: "GH",
+      badge: "AI",
       card: [
         "Afrokan Labs",
-        "An AI and software studio in Accra, building tools that fit how Ghanaian businesses already work.",
+        "An AI and software studio in Accra, building tools that fit how your business already works.",
       ],
     },
   },
-  services: {
-    side: ["Our services:", "what we build"],
-    heading: ["Four ways we help", "your business run"],
-    guide: ["A short guide", "for new clients"],
-    tag: "Service",
-    items: [
+  /** Update 8: the v3 sections, in page order (docs/update-8/README.md). */
+  products: {
+    eyebrow: "Selected work",
+    heading: { first: "Real products", lead: "for ", mark: "real clients." },
+    body: "One client, three systems, all live. Hover a folder to open it.",
+    all: { label: "View all projects", href: "/work" },
+    /** Folder copy per project slug; the images are left, centre, phone. */
+    cards: {
+      "ese-logistic": {
+        title: "ESE Logistic",
+        sub: "WhatsApp assistant, checklist tool, website",
+        href: "/work#cases",
+        images: ["work-ese-checklist.webp", "work-ese-website.webp", "work-ese-assistant.webp"],
+      },
+    },
+    open: { title: "Your project could be next", sub: "Open slot this month", href: "/contact" },
+  },
+  serviceList: {
+    eyebrow: "What we build",
+    /** One entry per service in services.ts, in the same order. The marked chip is lime. */
+    rows: [
       {
-        href: "/services#svc-1",
-        title: ["WhatsApp", "AI", "assistants"],
-        body: "Answers customer questions on your WhatsApp Business number from your own documents and prices, any time of day.",
+        chips: ["WhatsApp Business", "Your documents", "Human handover"],
+        thumb: "work-ese-assistant.webp",
       },
       {
-        href: "/services#svc-2",
-        title: ["Web", "platforms", "that sell"],
-        body: "Fast, mobile-first websites and web apps that explain what you do and turn visitors into WhatsApp conversations.",
+        chips: ["Mobile-first", "WhatsApp buttons", "See it before you pay"],
+        thumb: "work-ese-website.webp",
       },
-      {
-        href: "/services#svc-3",
-        title: ["Workflow", "tools", "for your team"],
-        body: "Checklists, trackers and forms that replace paper files and scattered spreadsheets, built around how your team already works.",
-      },
-      {
-        href: "/services#svc-4",
-        title: ["Backend", "systems", "that connect"],
-        body: "The databases, dashboards and integrations that keep your website, WhatsApp and internal tools working together.",
-      },
+      { chips: ["Checklists", "Trackers", "Forms"], thumb: "work-ese-checklist.webp" },
+      { chips: ["Databases", "Dashboards", "Integrations"], thumb: "solutions-office.webp" },
+      { chips: ["Website chat", "Enquiry handover"], thumb: "work-ese-assistant.webp" },
     ],
-    cta: { label: "See every service in detail", href: "/services" },
-  },
-  work: {
-    watermark: "Delivered",
-    notch: "Three tools, one delivery",
-    tab: "CASE STUDY",
-    heading: { lead: "Featured ", mark: "Work" },
-    titles: {
-      "ese-logistic": "A WhatsApp assistant that answers ESE Logistic's clients day and night",
-    },
-    caseStudy: { label: "Read the full case study", href: "/work#cases" },
-    whatsapp: "Chat with us on WhatsApp",
-    fields: { client: "Client", industry: "Industry", status: "Status", built: "Built" },
-    builtLabels: {
-      "whatsapp-assistant": "WhatsApp AI assistant",
-      "workflow-tool": "Internal tool",
-      website: "Website",
-    },
-  },
-  words: {
-    sectionLabel: "Listen, build, support",
-    label: "Listen. Build. Support.",
-    items: ["Listen", "Build", "Support"],
   },
   process: {
     eyebrow: "Process",
-    heading: { lead: "How we ", mark: "work" },
-    body: "Four steps from first conversation to launch. You always know what's happening, what it costs and what comes next.",
+    heading: { lead: "From first call to launch, ", mark: "step by step." },
+    body: "You always know what's happening, what it costs and what comes next.",
     steps: [
       {
-        chip: "Free first conversation",
-        title: "Understand the problem",
-        body: "We start with a conversation about what's slowing your business down, not about technology. We listen to how your team and customers actually work today, on WhatsApp, on the phone and on paper.",
-        get: [
-          "A free call or visit",
-          "The problem written back to you in plain words",
-          "An honest view on whether software is the answer",
-        ],
-        link: { label: "Start the conversation", href: "#contact" },
+        icon: "bulb",
+        title: "Free first call",
+        body: "We listen to what slows your business down.",
       },
       {
-        chip: "Clear plan before work starts",
-        title: "Scope and quote",
-        body: "You get a written plan with what we'll build, how long it takes and exactly what it costs. Nothing starts until you're happy with it, so there are no surprises halfway through.",
-        get: [
-          "A written plan you can share",
-          "A fixed price, agreed up front",
-          "A timeline you sign off on",
-        ],
-        link: { label: "See our services", href: "/services" },
+        icon: "document",
+        title: "Written plan and price",
+        body: "What we build, the timeline and a fixed price.",
       },
       {
-        chip: "Check-ins every week",
+        icon: "code",
         title: "Build, with you watching",
-        body: "We build in short steps and show you progress along the way, not just at the end. You test early versions with your own team and tell us what to change while it's still easy to change.",
-        get: [
-          "Weekly progress check-ins",
-          "Early versions your team can try",
-          "Changes made while they're cheap",
-        ],
-        link: { label: "See a project we built", href: "#work" },
+        body: "Weekly check-ins and early versions to try.",
+      },
+      { icon: "rocket", title: "Launch", body: "Your team trained, everything handed over." },
+      { icon: "shield", title: "Support", body: "We stay on to fix, adjust and improve." },
+    ],
+  },
+  crew: {
+    eyebrow: "Who we are",
+    heading: { first: "Hello,", lead: "we're " },
+    words: ["Afrokan Labs.", "the builders.", "a team of five."],
+    body: "A small team of five. The people who scope your project are the people who write the code, so you always know who you're talking to.",
+    book: { label: "Book a free call", href: "/contact" },
+    more: { label: "More about us", href: "/about" },
+  },
+  testimonial: {
+    eyebrow: "Testimonial",
+    view: { label: "View project", href: "/work#cases" },
+  },
+  after: {
+    statement: {
+      before: "Launching is just the beginning. We stay with you",
+      mark: "after launch,",
+      after: "train your team, fix and adjust what we built, and help it grow with your business.",
+    },
+    care: {
+      label: "Afrokan Care",
+      title: ["We don't disappear", "after launch."],
+      body: "Training, handover, fixes and updates, handled by the same team that built it.",
+      rows: [
+        ["Team training", "Done"],
+        ["Handover", "Completed"],
+        ["Fix request", "Resolved"],
+        ["Update", "Shipped"],
+        ["Support", "Answered"],
+      ],
+      band: "Afrokan",
+    },
+    enquiries: {
+      label: "WhatsApp AI · Website",
+      title: ["Every enquiry,", "caught."],
+      body: "Customers message any time. Your assistant answers, and passes serious enquiries to your team.",
+      leads: ["New enquiry · answered", "New enquiry · passed to team"],
+    },
+  },
+  faq: {
+    eyebrow: "FAQ",
+    heading: { first: "Questions", lead: "owners ", mark: "ask." },
+    /** {replyWithin} is filled from site.replyWithin. */
+    note: "Still have a question? Message us on WhatsApp and we'll reply within {replyWithin}.",
+    items: [
+      {
+        q: "How much does a project cost?",
+        a: "Every project is scoped on its own. After a free first call you get a written plan with a fixed price, agreed before any work starts.",
       },
       {
-        chip: "We stay after launch",
-        title: "Hand over and support",
-        body: "We train your team on what we built, hand over everything you need, and stay available to fix, adjust and improve it as your business grows.",
-        get: ["Training for your team", "Everything handed over to you", "Support after launch"],
-        link: { label: "Meet the team", href: "/about" },
+        q: "Do I pay before I see anything?",
+        a: "No. For websites, you see your site before you pay.",
+      },
+      {
+        q: "How long does it take?",
+        a: "It depends on what we build. The timeline is in your written plan, and you sign it off before we start.",
+      },
+      {
+        q: "Do you work with businesses outside Ghana?",
+        a: "Yes. We build for businesses wherever they operate, and work with you over WhatsApp, calls and email.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "We train your team, hand everything over and stay available to fix, adjust and improve it.",
       },
     ],
-    stepPrefix: "Step {n}: ",
-    getLabel: "What you get",
-    end: {
-      lead: "Not sure where to start?",
-      rest: " The first conversation is free, and there's no obligation after it.",
-      cta: { label: "Book a free call", href: "#contact" },
-    },
-    visuals: {
-      gauge: { value: "GH₵0", label: "First call", note: "Free" },
-      quote: { total: "Total price", fixed: "Fixed" },
-      checklist: {
-        items: ["Problem defined", "Timeline agreed", "Price fixed"],
-        ready: "Ready to start",
-      },
-      checkIn: { title: "Week 3 check-in", sub: "WhatsApp assistant", progress: "Progress 60%" },
-      handover: {
-        items: ["Team trained", "Guides handed over", "Ongoing support"],
-        live: "Live",
-        launched: "Launched & supported",
-      },
-    },
   },
-  team: {
-    heading: { first: "The people", middle: "building", brand: "Afrokan", last: "Labs" },
-    leads: {
-      label: "Team leads",
-      more: { label: "Meet everyone on the About page", href: "/about" },
-    },
-    body: "We're a small team in Accra. The people who scope your project are the people who build it, so you always know who you're talking to.",
-    join: { label: "Join our team", href: "#contact" },
-    linkedinLabel: "{name} on LinkedIn",
+  wordmark: {
+    words: ["Afrokan", "Labs"],
+    notes: ["AI and software studio", "From problem to launch"],
   },
-  project: {
-    heading: { lead: "Start your project", mark: "journey" },
-    // "Free first call" restates the GH₵0 first call (TODO.md "Copy to confirm").
-    steps: ["Free first call", "Written plan & price", "We build, you watch"],
-    start: { label: "Start your project", href: "/contact" },
-    whatsapp: "Chat on WhatsApp",
-    word: "BUILD",
-    chip: ["The team who", "scopes it builds it"],
-    badge: "LET'S BUILD · LET'S BUILD · LET'S BUILD ·",
+  cta: {
+    heading: { first: "Have a problem?", lead: "Let's " },
+    words: ["build it.", "fix it.", "automate it."],
+    body: "Book a free first call. Written plan and price. We build, you watch.",
+    book: { label: "Book a free call", href: "/contact" },
+    whatsapp: "Send a message",
   },
-  contact: {
-    heading: "Get in Touch Today!",
-    body: "Have a problem in your business we could solve? Whether it's a WhatsApp assistant, a simple internal tool or a full web platform, leave your email and we'll reach out within {replyWithin}.",
-    emailLabel: "Your email",
-    emailPlaceholder: "Enter your email",
-    submit: "Contact Us",
-    invalid: "Enter a valid email address, like name@company.com.",
-    whatsapp: "Prefer WhatsApp? Chat with us",
-    callout: ["Based in Accra,", "building for", "all of Ghana"],
-    map: { label: "Map of Ghana with Accra marked", pin: "Accra" },
+  gallery: {
+    label: "Work gallery",
+    images: [
+      { src: "work-ese-website.webp", width: 420, height: 300 },
+      { src: "work-bg-port.webp", width: 340, height: 330 },
+      { src: "work-ese-assistant.webp", width: 150, height: 300 },
+      { src: "solutions-office.webp", width: 380, height: 320 },
+      { src: "work-ese-checklist.webp", width: 360, height: 290 },
+      { src: "work-bg-skyline.webp", width: 340, height: 330 },
+      { src: "solutions-yard.webp", width: 300, height: 310 },
+    ],
   },
 } satisfies z.input<typeof Home>;

@@ -4,14 +4,16 @@ import localFont from "next/font/local";
 import "@/styles/tokens.css";
 import "@/styles/site.css";
 import { Footer } from "@/components/site/Footer";
-import { WaSprite } from "@/components/site/LogoMark";
+import { WaIcon, WaSprite } from "@/components/site/LogoMark";
 import { LOADER_HEAD, PageLoader } from "@/components/site/PageLoader";
 import { SiteScripts } from "@/components/site/SiteScripts";
 import { THEME_INIT, ThemeToggle } from "@/components/site/ThemeToggle";
 import { getSite } from "@/lib/content";
 import { env } from "@/lib/env";
+import { whatsappTextLink } from "@/lib/whatsapp";
 
 const site = getSite();
+const chat = whatsappTextLink();
 
 // The handoff's five families (brief "Fonts"), self-hosted at build time. Each
 // sets a --nf-* variable on <html> that the page stylesheets use.
@@ -21,8 +23,8 @@ const lexend = Lexend({
   variable: "--nf-lexend",
   fallback: ["Segoe UI", "system-ui", "sans-serif"],
 });
-// "Listen ✦ Build ✦ Support" and the 01–05 badges: only digits and those
-// letters, so an 11 KB subset (src/lib/fonts.ts) instead of the 51 KB latin file.
+// The 01–05 badges and numerals: a subset holding digits and a few letters,
+// 11 KB instead of the 51 KB latin file.
 // Licence: src/app/fonts/Unbounded-OFL.txt.
 const unbounded = localFont({
   src: "./fonts/unbounded-subset.woff2",
@@ -96,6 +98,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <main id="main">{children}</main>
         <Footer />
+        <aside aria-label={site.closing.chat}>
+          <a className="wa-fab" href={chat.href} aria-label={`${site.closing.chat} ${chat.srNote}`}>
+            <WaIcon />
+          </a>
+        </aside>
         <WaSprite />
         <ThemeToggle />
         <SiteScripts />
