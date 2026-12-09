@@ -382,7 +382,7 @@ export const Home = z.object({
       ai: text,
       hello: text,
       always: text,
-      ghana: text,
+      badge: text,
       card: z.tuple([text, text]),
     }),
   }),

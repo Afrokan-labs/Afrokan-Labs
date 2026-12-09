@@ -63,7 +63,7 @@ function tiles(founder: string, t: Tiles): [string, string, Stack][] {
     ],
     [
       "o-t-lime",
-      `<span class="o-word" style="font-size:calc(var(--s)*.24)">${esc(t.ghana)}</span>`,
+      `<span class="o-word" style="font-size:calc(var(--s)*.24)">${esc(t.badge)}</span>`,
       { x: -0.3, y: 0.3, s: 0.18, r: -6 },
     ],
     ["o-t-grey", WA, { x: 0.34, y: -0.34, s: 0.16, r: 6 }],

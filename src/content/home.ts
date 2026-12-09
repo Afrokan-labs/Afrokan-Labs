@@ -61,10 +61,10 @@ export const home = {
       ai: "AI",
       hello: "Akwaaba.",
       always: "24/7",
-      ghana: "GH",
+      badge: "AI",
       card: [
         "Afrokan Labs",
-        "An AI and software studio in Accra, building tools that fit how Ghanaian businesses already work.",
+        "An AI and software studio in Accra, building tools that fit how your business already works.",
       ],
     },
   },
