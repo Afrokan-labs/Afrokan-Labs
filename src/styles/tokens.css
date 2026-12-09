@@ -264,4 +264,13 @@
 
   /* Contact form update: an answer row's hover. */
   --c-f4faee: #f4faee;
+
+  /* Update 8 (home v3): folders, FAQ backs, process text and the particle word. */
+  --c-e7e7e1: #e7e7e1;
+  --c-141414: #141414;
+  --c-c9ddbb: #c9ddbb;
+  --c-2f6418: #2f6418;
+  --c-e6fad2: #e6fad2;
+  --c-1f4a12: #1f4a12;
+  --c-dadad6: #dadad6;
 }

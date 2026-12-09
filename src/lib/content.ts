@@ -202,6 +202,8 @@ export async function validateAllContent() {
   const services = getServices();
   getPackages();
   getSolutions();
+  if (home.serviceList.rows.length !== services.items.length)
+    throw new ContentError("src/content/home.ts", "serviceList.rows must match services.items.");
   getIndustries();
   const team = getMembers();
   getLeads();
@@ -214,10 +216,11 @@ export async function validateAllContent() {
       src: `assets/images/${i.src}`,
       from: "src/content/work.ts",
     })),
-    ...[home.welcome.photo, home.welcome.mini.image, home.ideas.wide, home.ideas.tall].map((i) => ({
-      src: `assets/images/${i.src}`,
-      from: "src/content/home.ts",
-    })),
+    ...[
+      ...Object.values(home.products.cards).flatMap((card) => card.images),
+      ...home.serviceList.rows.map((r) => r.thumb),
+      ...home.gallery.images.map((i) => i.src),
+    ].map((src) => ({ src: `assets/images/${src}`, from: "src/content/home.ts" })),
     ...quotes.items.flatMap((q) =>
       q.photo ? [{ src: q.photo.src, from: "src/content/testimonials.ts" }] : [],
     ),

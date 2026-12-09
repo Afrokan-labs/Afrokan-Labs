@@ -16,6 +16,10 @@ export const testimonials = {
       quote:
         "We needed a better way to handle client enquiries and paperwork. Afrokan Labs gave us a website, a document checklist tool and a WhatsApp assistant that works around the clock. We're now getting new customers through the website, and our clients get answers faster.",
       company: "ESE Logistic Solution Limited",
+      // Update 8: the card's line under the quote, and the pill.
+      line: "Clearing and forwarding · Website, WhatsApp AI, checklist tool",
+      short: "ESE Logistic",
+      initials: "ESE",
       writtenPermission: true,
     },
   ],

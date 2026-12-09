@@ -10,6 +10,8 @@ type Props = {
   /** Ring radius in the 200-unit box (the reference uses 74 or 72). */
   radius?: number;
   fontSize?: number;
+  /** Replaces the centre mark. */
+  center?: React.ReactNode;
 };
 
 const ARROW = (
@@ -35,6 +37,7 @@ export function RotatingBadge({
   tone = "green",
   radius = 74,
   fontSize = 17,
+  center,
 }: Props) {
   const id = `${className}-ring`;
   const r = radius;
@@ -57,7 +60,7 @@ export function RotatingBadge({
           <textPath href={`#${id}`}>{text}</textPath>
         </text>
       </svg>
-      <span>{tone === "green" ? <LogoMark /> : ARROW}</span>
+      <span>{center ?? (tone === "green" ? <LogoMark /> : ARROW)}</span>
     </div>
   );
 }

@@ -177,6 +177,19 @@ export const site = {
     instagram: "https://instagram.com/afrokanlabs",
     linkedin: "https://linkedin.com/company/afrokanlabs",
   },
+  /** Update 8: the site footer and the floating WhatsApp button. */
+  closing: {
+    line: "Afrokan Labs · AI and software studio",
+    place: "©2026 · Accra / Worldwide",
+    studio: "Studio",
+    connect: "Connect",
+    contact: "Contact",
+    privacy: "Privacy",
+    terms: "Terms",
+    top: "Back to top",
+    wordmark: "Afrokan",
+    chat: "Chat on WhatsApp",
+  },
   // Email signature tagline: the homepage meta title (home.meta.title), after the name.
   tagline: "AI and software studio in Accra",
   // The hello@ email signatures (src/lib/email-signature.ts).

@@ -213,6 +213,18 @@ export const Site = z.object({
       )
       .min(3),
   }),
+  closing: z.object({
+    line: z.string().min(1),
+    place: z.string().min(1),
+    studio: z.string().min(1),
+    connect: z.string().min(1),
+    contact: z.string().min(1),
+    privacy: z.string().min(1),
+    terms: z.string().min(1),
+    top: z.string().min(1),
+    wordmark: z.string().min(1),
+    chat: z.string().min(1),
+  }),
   footer: z.object({
     blurb: z.string().min(1),
     columns: z.object({
@@ -301,6 +313,9 @@ export const Testimonials = z.object({
         name: z.string().min(1).optional(),
         role: z.string().min(1).optional(),
         company: z.string().min(1),
+        line: z.string().min(1),
+        short: z.string().min(1),
+        initials: z.string().min(1).max(3),
         photo: Picture.optional(),
         writtenPermission: z.literal(true),
       })
@@ -325,11 +340,10 @@ const Href = z.string().regex(/^(\/(?!\/)|#)/, "Links start with a single / or #
 const Link = z.object({ label: text, href: Href });
 /** An image in assets/images/ (by file name, as Img takes it) and its alt text. */
 const Photo = z.object({ src: z.string().endsWith(".webp"), alt: z.string().min(10) });
+/** A file name in assets/images/ for a decorative picture. */
+const File = z.string().endsWith(".webp");
 /** A decorative image: alt is empty on purpose. */
 const Decorative = z.object({ src: z.string().endsWith(".webp"), alt: z.literal("") });
-/** A stat with its unit drawn small, e.g. "3" + "+". */
-const Stat = z.object({ value: text, unit: z.string().optional(), label: text });
-
 /** The home page (site handoff reference/index.html plus site update 1). */
 export const Home = z.object({
   meta: z.object({ title: text, description: MetaDescription }),
@@ -357,32 +371,6 @@ export const Home = z.object({
     team: Lines,
     tagline: Lines,
   }),
-  stats: z.object({ label: text, items: z.array(Stat).min(1) }),
-  welcome: z.object({
-    eyebrow: text,
-    headline: z.object({ lead: text, tail: text }),
-    intro: text,
-    team: z.object({
-      eyebrow: text,
-      heading: z.tuple([text, text]),
-      body: text,
-      buttons: z.tuple([Link, Link]),
-    }),
-    mini: z.object({ title: text, cta: Link, image: Decorative }),
-    photo: Photo,
-    stats: z.array(Stat.extend({ note: text })).length(2),
-    stripLabel: text,
-  }),
-  ideas: z.object({
-    /** Update 2 §4: the words round the rotating badge at the section's top right. */
-    badge: text,
-    eyebrow: text,
-    heading: Lines,
-    body: text,
-    banner: Lines,
-    wide: Photo,
-    tall: Decorative,
-  }),
   orbit: z.object({
     eyebrow: text,
     heading: Heading,
@@ -398,37 +386,21 @@ export const Home = z.object({
       card: z.tuple([text, text]),
     }),
   }),
-  services: z.object({
-    side: Lines,
-    heading: Lines,
-    guide: Lines,
-    tag: text,
-    items: z
-      .array(
-        z.object({
-          href: Href,
-          /** Three parts: the middle one carries the "00 - n Service" tag. */
-          title: z.tuple([text, text, text]),
-          body: text,
-        }),
-      )
-      .length(4),
-    cta: Link,
+  products: z.object({
+    eyebrow: text,
+    heading: z.object({ first: text, lead: text, mark: text }),
+    body: text,
+    all: Link,
+    cards: z.record(
+      z.string(),
+      z.object({ title: text, sub: text, href: Href, images: z.tuple([File, File, File]) }),
+    ),
+    open: z.object({ title: text, sub: text, href: Href }),
   }),
-  work: z.object({
-    watermark: text,
-    notch: text,
-    tab: text,
-    heading: Heading,
-    /** Section title per project slug. */
-    titles: z.record(z.string(), text),
-    caseStudy: Link,
-    whatsapp: text,
-    fields: z.object({ client: text, industry: text, status: text, built: text }),
-    builtLabels: z.record(BuiltKind, text),
+  serviceList: z.object({
+    eyebrow: text,
+    rows: z.array(z.object({ chips: z.array(text).min(1), thumb: File })).min(1),
   }),
-  /** sectionLabel names the section; label is the word line's SVG alt text. */
-  words: z.object({ sectionLabel: text, label: text, items: z.array(text).length(3) }),
   process: z.object({
     eyebrow: text,
     heading: Heading,
@@ -436,62 +408,57 @@ export const Home = z.object({
     steps: z
       .array(
         z.object({
-          chip: text,
+          icon: z.enum(["bulb", "document", "code", "rocket", "shield"]),
           title: text,
           body: text,
-          get: z.tuple([text, text, text]),
-          link: Link,
         }),
       )
-      .length(4),
-    /** Read before each step's title by screen readers: "Step {n}: ". */
-    stepPrefix: z.string().includes("{n}"),
-    getLabel: text,
-    /** The closing strip under the steps (.hw2-end). */
-    end: z.object({ lead: text, rest: text, cta: Link }),
-    /** Text inside the drawn step visuals (decorative, aria-hidden). */
-    visuals: z.object({
-      gauge: z.object({ value: text, label: text, note: text }),
-      quote: z.object({ total: text, fixed: text }),
-      checklist: z.object({ items: z.tuple([text, text, text]), ready: text }),
-      checkIn: z.object({ title: text, sub: text, progress: text }),
-      handover: z.object({ items: z.tuple([text, text, text]), live: text, launched: text }),
+      .length(5),
+  }),
+  crew: z.object({
+    eyebrow: text,
+    heading: z.object({ first: text, lead: text }),
+    words: z.array(text).min(1),
+    body: text,
+    book: Link,
+    more: Link,
+  }),
+  testimonial: z.object({ eyebrow: text, view: Link }),
+  after: z.object({
+    statement: z.object({ before: text, mark: text, after: text }),
+    care: z.object({
+      label: text,
+      title: z.tuple([text, text]),
+      body: text,
+      rows: z.array(z.tuple([text, text])).min(1),
+      band: text,
+    }),
+    enquiries: z.object({
+      label: text,
+      title: z.tuple([text, text]),
+      body: text,
+      leads: z.tuple([text, text]),
     }),
   }),
-  team: z.object({
-    heading: z.object({ first: text, middle: text, brand: text, last: text }),
+  faq: z.object({
+    eyebrow: text,
+    heading: z.object({ first: text, lead: text, mark: text }),
+    note: z.string().includes("{replyWithin}"),
+    items: z.array(z.object({ q: text, a: text })).min(1),
+  }),
+  wordmark: z.object({ words: z.tuple([text, text]), notes: z.tuple([text, text]) }),
+  cta: z.object({
+    heading: z.object({ first: text, lead: text }),
+    words: z.array(text).min(1),
     body: text,
-    join: Link,
-    linkedinLabel: text,
-    /** The strip under the arches; the people are in src/content/team.ts. */
-    leads: z.object({ label: text, more: Link }),
-  }),
-  /** Update 2 §5: "Start your project journey", just before Get in Touch. */
-  project: z.object({
-    /** "Start your project" then the tilted green word. */
-    heading: z.object({ lead: text, mark: text }),
-    /** The three numbered step pills. */
-    steps: z.array(text).length(3),
-    start: Link,
+    book: Link,
     whatsapp: text,
-    /** The giant outlined word behind the team (decorative). */
-    word: text,
-    /** The white chip over the photo, in two lines. */
-    chip: Lines,
-    /** The words round the black rotating badge. */
-    badge: text,
   }),
-  contact: z.object({
-    heading: text,
-    /** {replyWithin} is filled from site.replyWithin. */
-    body: z.string().includes("{replyWithin}"),
-    emailLabel: text,
-    emailPlaceholder: text,
-    submit: text,
-    invalid: text,
-    whatsapp: text,
-    callout: Lines,
-    map: z.object({ label: z.string().min(10), pin: text }),
+  gallery: z.object({
+    label: text,
+    images: z
+      .array(z.object({ src: File, width: z.number().int(), height: z.number().int() }))
+      .min(1),
   }),
 });
 export type Home = z.infer<typeof Home>;
